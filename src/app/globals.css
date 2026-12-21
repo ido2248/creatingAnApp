@@ -1,26 +1,67 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void: #07070d;
+  --color-panel: #0e0e1a;
+  --color-neon-purple: #a855f7;
+  --color-neon-cyan: #22d3ee;
+  --color-neon-pink: #f472b6;
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-orbitron);
+
+  --shadow-glow-cyan: 0 0 0 1px rgb(34 211 238 / 0.6), 0 0 24px rgb(34 211 238 / 0.35);
+  --shadow-glow-purple: 0 0 0 1px rgb(168 85 247 / 0.5), 0 0 32px rgb(168 85 247 / 0.3);
+
+  --animate-card-in: card-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
+html {
+  color-scheme: dark;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-void);
+  color: #e5e7eb;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(168 85 247 / 0.25), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 100% 100%, rgb(34 211 238 / 0.12), transparent 70%),
+    linear-gradient(rgb(34 211 238 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(34 211 238 / 0.05) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  background-attachment: fixed;
+}
+
+/* Angled HUD corners */
+.hud {
+  clip-path: polygon(
+    16px 0, 100% 0, 100% calc(100% - 16px),
+    calc(100% - 16px) 100%, 0 100%, 0 16px
+  );
+}
+
+.neon-text {
+  background: linear-gradient(90deg, var(--color-neon-cyan), var(--color-neon-purple), var(--color-neon-pink));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgb(168 85 247 / 0.45));
+}
+
+.lore::-webkit-scrollbar {
+  width: 6px;
+}
+.lore::-webkit-scrollbar-thumb {
+  background: rgb(168 85 247 / 0.5);
+  border-radius: 9999px;
 }
