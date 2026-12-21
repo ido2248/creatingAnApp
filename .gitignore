@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# locally stored card images (downloaded once from YGOPRODeck)
+/card-images/

@@ -137,7 +137,7 @@ export default function SearchBar({ onSelect }: Props) {
                 }`}
               >
                 {r.imageSmall && (
-                  <Image src={r.imageSmall} alt="" width={34} height={48} className="h-12 w-[34px] rounded-sm object-cover ring-1 ring-white/10" />
+                  <Image src={r.imageSmall} alt="" width={34} height={48} unoptimized className="h-12 w-[34px] rounded-sm object-cover ring-1 ring-white/10" />
                 )}
                 <div className="min-w-0">
                   <p className="truncate text-sm font-medium text-white">{r.name}</p>

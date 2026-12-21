@@ -32,11 +32,12 @@ type RawCard = {
   level?: number;
   linkval?: number;
   attribute?: string;
-  card_images?: { image_url: string; image_url_small: string }[];
+  card_images?: { id: number }[];
 };
 
+/** Images are served from our own locally stored copies, never hotlinked. */
 function toCard(raw: RawCard): Card {
-  const img = raw.card_images?.[0];
+  const imageId = raw.card_images?.[0]?.id ?? raw.id;
   return {
     id: raw.id,
     name: raw.name,
@@ -49,8 +50,8 @@ function toCard(raw: RawCard): Card {
     level: raw.level ? raw.level : null,
     linkval: raw.linkval ?? null,
     attribute: raw.attribute ?? null,
-    imageUrl: img?.image_url ?? "",
-    imageSmall: img?.image_url_small ?? "",
+    imageUrl: `/api/card-image/${imageId}`,
+    imageSmall: `/api/card-image/${imageId}?size=small`,
   };
 }
 

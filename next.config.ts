@@ -3,11 +3,6 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    remotePatterns: [
-      { protocol: "https", hostname: "images.ygoprodeck.com", pathname: "/images/**" },
-    ],
-  },
   turbopack: {
     rules: {
       "*.css": {

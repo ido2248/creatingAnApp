@@ -37,7 +37,7 @@ export default function CardDetails({ card }: { card: Card }) {
       <div className="mx-auto w-full max-w-[300px]">
         <div className="relative aspect-[421/614] overflow-hidden rounded-md ring-1 ring-neon-cyan/40 shadow-[0_0_40px_rgb(34_211_238/0.25)]">
           {card.imageUrl && (
-            <Image src={card.imageUrl} alt={card.name} fill sizes="300px" className="object-cover" loading="eager" />
+            <Image src={card.imageUrl} alt={card.name} fill unoptimized className="object-cover" loading="eager" />
           )}
         </div>
       </div>
